@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cadastrar Quadra - MAP 4 PLAY</title>
-    <link rel="icon" href="imagens/fevicon.png" type="image/png">
     
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
@@ -170,10 +169,10 @@
 
     <script>
         const miniMap = L.map('miniMap').setView([-23.5614, -46.6559], 12);
-       L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-    maxZoom: 19
-}).addTo(miniMap);
+        L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+            attribution: 'Tiles &copy; Esri',
+            maxZoom: 19
+        }).addTo(miniMap);
 
         let pin = null;
         const latInput = document.getElementById('latitude');
@@ -238,11 +237,11 @@
                 .forEach(name => formData.set(name, formData.get(name) ? 'true' : 'false'));
 
             try {
+                if (window.location.hostname.includes('github.io')) throw new Error('GitHub Pages');
                 const res = await fetch('salvar_quadra.php', { method: 'POST', body: formData });
                 const data = await res.json();
                 if (!data.sucesso) throw new Error(data.mensagem || 'Erro no servidor');
             } catch (err) {
-                // Fallback para GitHub Pages (salva no navegador para aparecer em quadras.html)
                 const existentes = JSON.parse(localStorage.getItem('map4play_quadras') || '[]');
                 existentes.push(novaQuadraObj);
                 localStorage.setItem('map4play_quadras', JSON.stringify(existentes));
