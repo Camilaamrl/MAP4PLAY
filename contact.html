@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contato - MAP 4 PLAY</title>
+    <link rel="icon" href="imagens/fevicon.png" type="image/png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Poppins', 'sans-serif'] },
+                    colors: { brand: { orange: '#f6815e', orangeHover: '#e06844', navy: '#0B192C' } }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-brand-navy flex flex-col min-h-screen">
+
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
+            <a href="index.html"><img src="imagens/LOGO_BUSSOLA.png" alt="MAP 4 PLAY" class="h-10"></a>
+            <nav class="hidden md:flex items-center gap-6 text-sm font-medium">
+                <a href="index.html" class="text-slate-600 hover:text-brand-orange">Início</a>
+                <a href="about.html" class="text-slate-600 hover:text-brand-orange">Sobre</a>
+                <a href="services_pg.php" class="text-slate-600 hover:text-brand-orange">Quadras</a>
+                <a href="client.html" class="text-slate-600 hover:text-brand-orange">Avaliações</a>
+                <a href="duvidas.html" class="text-slate-600 hover:text-brand-orange">Dúvidas</a>
+                <a href="contact.html" class="text-brand-orange font-semibold">Contato</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="bg-brand-navy text-white py-14 px-4 text-center">
+        <h1 class="text-3xl font-bold">Fale Conosco</h1>
+        <p class="text-slate-300 text-sm mt-2">Envie sugestões, dúvidas ou atualizações sobre quadras públicas.</p>
+    </section>
+
+    <main class="max-w-2xl w-full mx-auto px-4 -mt-8 mb-16">
+        <div id="alert-container"></div>
+
+        <div class="bg-white rounded-2xl shadow-lg border border-slate-200 p-6 sm:p-8">
+            <form action="processa_contato_pg.php" method="POST" id="contactForm" class="space-y-4">
+                <div>
+                    <label for="nome" class="block text-xs font-semibold uppercase text-slate-600 mb-1">Nome *</label>
+                    <input type="text" name="Nome" id="nome" required maxlength="100" placeholder="Seu nome completo"
+                        class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:border-brand-orange">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="celular" class="block text-xs font-semibold uppercase text-slate-600 mb-1">Celular / WhatsApp</label>
+                        <input type="tel" name="Celular" id="celular" maxlength="20" placeholder="(11) 99999-9999"
+                            class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:border-brand-orange">
+                    </div>
+                    <div>
+                        <label for="email" class="block text-xs font-semibold uppercase text-slate-600 mb-1">E-mail</label>
+                        <input type="email" name="E-mail" id="email" maxlength="100" placeholder="seuemail@exemplo.com"
+                            class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:border-brand-orange">
+                    </div>
+                </div>
+
+                <div>
+                    <label for="mensagem" class="block text-xs font-semibold uppercase text-slate-600 mb-1">Mensagem *</label>
+                    <textarea name="Mensagem" id="mensagem" rows="5" required maxlength="1000" placeholder="Escreva sua mensagem..."
+                        class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:border-brand-orange"></textarea>
+                </div>
+
+                <button type="submit" class="w-full py-3 bg-brand-orange hover:bg-brand-orangeHover text-white font-semibold text-sm rounded-xl shadow transition flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-paper-plane"></i> Enviar Mensagem
+                </button>
+            </form>
+        </div>
+    </main>
+
+    <footer class="bg-brand-navy text-slate-400 text-xs py-6 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 flex justify-between items-center">
+            <span>MAP 4 PLAY © 2026 Todos os direitos reservados.</span>
+            <a href="mailto:map4play@gmail.com" class="text-white hover:text-brand-orange"><i class="fa-solid fa-envelope mr-1"></i> map4play@gmail.com</a>
+        </div>
+    </footer>
+
+    <script>
+        // Máscara telefone
+        document.getElementById('celular').addEventListener('input', e => {
+            let v = e.target.value.replace(/\D/g, '');
+            if (v.length > 10) v = v.replace(/^(\d{2})(\d{5})(\d{4}).*/, '($1) $2-$3');
+            else if (v.length > 5) v = v.replace(/^(\d{2})(\d{4})(\d{0,4}).*/, '($1) $2-$3');
+            else if (v.length > 2) v = v.replace(/^(\d{2})(\d{0,5})/, '($1) $2');
+            e.target.value = v;
+        });
+
+        // Exibe alertas vindos da URL (?sucesso=1 ou ?erro=...)
+        const params = new URLSearchParams(window.location.search);
+        const container = document.getElementById('alert-container');
+        if (params.get('sucesso') === '1') {
+            container.innerHTML = `<div class="mb-4 p-4 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 text-sm font-medium">Mensagem enviada com sucesso! Entraremos em contato em breve.</div>`;
+            window.history.replaceState({}, document.title, window.location.pathname);
+        } else if (params.has('erro')) {
+            container.innerHTML = `<div class="mb-4 p-4 rounded-xl bg-red-50 text-red-700 border border-red-200 text-sm font-medium">Erro ao enviar: ${params.get('erro').replace('_', ' ')}.</div>`;
+            window.history.replaceState({}, document.title, window.location.pathname);
+        }
+    </script>
+</body>
+</html>

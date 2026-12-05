@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastrar Quadra - MAP 4 PLAY</title>
+    <link rel="icon" href="imagens/fevicon.png" type="image/png">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Poppins', 'sans-serif'] },
+                    colors: {
+                        brand: { orange: '#f6815e', orangeHover: '#e06844', navy: '#0B192C' }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-brand-navy min-h-screen flex flex-col">
+
+    <!-- NAVBAR -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-50">
+        <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between">
+            <a href="index.html"><img src="imagens/LOGO_BUSSOLA.png" alt="MAP 4 PLAY" class="h-10"></a>
+            <a href="services_pg.php" class="text-sm font-medium text-slate-600 hover:text-brand-orange flex items-center gap-2">
+                <i class="fa-solid fa-arrow-left"></i> Voltar para o Mapa
+            </a>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="bg-brand-navy text-white py-10 px-4 text-center">
+        <h1 class="text-2xl sm:text-3xl font-bold">Cadastrar Nova Quadra</h1>
+        <p class="text-slate-300 text-sm mt-2 max-w-xl mx-auto">
+            Ajude a comunidade paulistana mapeando quadras públicas. Clique no mapa abaixo para marcar o ponto exato.
+        </p>
+    </section>
+
+    <!-- FORMULÁRIO -->
+    <main class="max-w-4xl w-full mx-auto px-4 -mt-6 mb-16">
+        <div class="bg-white rounded-2xl shadow-lg border border-slate-200 p-6 sm:p-8">
+            <div id="alertBox" class="hidden mb-6 p-4 rounded-xl text-sm font-medium"></div>
+
+            <form id="formQuadra" class="space-y-6">
+                <!-- Seção 1 -->
+                <div>
+                    <h2 class="text-base font-bold border-l-4 border-brand-orange pl-3 mb-4">1. Informações da Quadra</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="md:col-span-2">
+                            <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">Nome da Quadra *</label>
+                            <input type="text" name="nome_quadra" required placeholder="Ex: Quadra Poliesportiva Parque Ibirapuera"
+                                class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:border-brand-orange">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">Modalidade *</label>
+                            <select name="tipo_esporte" required class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl bg-white focus:outline-none focus:border-brand-orange">
+                                <option value="">Selecione...</option>
+                                <option value="Basquete">Basquete</option>
+                                <option value="Futebol">Futebol</option>
+                                <option value="Futsal">Futsal</option>
+                                <option value="Vôlei">Vôlei</option>
+                                <option value="Tênis">Tênis</option>
+                                <option value="Poliesportiva">Poliesportiva</option>
+                                <option value="Outros">Outros</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="mt-4">
+                        <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">Descrição e Condições</label>
+                        <textarea name="descricao" rows="2" placeholder="Qualidade do piso, tabelas/redes, horários de acesso..."
+                            class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:border-brand-orange"></textarea>
+                    </div>
+                </div>
+
+                <!-- Seção 2: Mapa Seletor -->
+                <div>
+                    <h2 class="text-base font-bold border-l-4 border-brand-orange pl-3 mb-2">2. Localização no Mapa</h2>
+                    <p class="text-xs text-slate-500 mb-3">Clique no mapa ou arraste o marcador para definir a latitude e longitude automaticamente.</p>
+                    
+                    <div id="miniMap" class="w-full h-64 rounded-xl border border-slate-300 mb-4 z-10"></div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="md:col-span-2">
+                            <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">Endereço Completo *</label>
+                            <input type="text" name="endereco" required placeholder="Ex: Av. Pedro Álvares Cabral, s/n"
+                                class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:border-brand-orange">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">CEP</label>
+                            <input type="text" name="cep" id="cep" maxlength="9" placeholder="00000-000"
+                                class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:border-brand-orange">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 mt-4">
+                        <div>
+                            <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">Bairro</label>
+                            <input type="text" name="bairro" placeholder="Ex: Vila Mariana"
+                                class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:border-brand-orange">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">Zona *</label>
+                            <select name="zona" required class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl bg-white focus:outline-none focus:border-brand-orange">
+                                <option value="">Selecione...</option>
+                                <option value="Zona Sul">Zona Sul</option>
+                                <option value="Zona Oeste">Zona Oeste</option>
+                                <option value="Zona Leste">Zona Leste</option>
+                                <option value="Zona Norte">Zona Norte</option>
+                                <option value="Centro">Centro</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">Latitude *</label>
+                            <input type="number" name="latitude" id="latitude" step="0.000001" required placeholder="-23.5614"
+                                class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:border-brand-orange">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">Longitude *</label>
+                            <input type="number" name="longitude" id="longitude" step="0.000001" required placeholder="-46.6559"
+                                class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:border-brand-orange">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Seção 3: Estrutura -->
+                <div>
+                    <h2 class="text-base font-bold border-l-4 border-brand-orange pl-3 mb-4">3. Estrutura e Acessibilidade</h2>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 text-sm">
+                        <label class="flex items-center gap-2 p-3 border border-slate-200 rounded-xl cursor-pointer hover:border-brand-orange transition">
+                            <input type="checkbox" name="acessivel" class="accent-brand-orange w-4 h-4"> Acessível PcD
+                        </label>
+                        <label class="flex items-center gap-2 p-3 border border-slate-200 rounded-xl cursor-pointer hover:border-brand-orange transition">
+                            <input type="checkbox" name="tem_rampa" class="accent-brand-orange w-4 h-4"> Possui Rampa
+                        </label>
+                        <label class="flex items-center gap-2 p-3 border border-slate-200 rounded-xl cursor-pointer hover:border-brand-orange transition">
+                            <input type="checkbox" name="tem_banheiro_adaptado" class="accent-brand-orange w-4 h-4"> Banheiro PcD
+                        </label>
+                        <label class="flex items-center gap-2 p-3 border border-slate-200 rounded-xl cursor-pointer hover:border-brand-orange transition">
+                            <input type="checkbox" name="tem_iluminacao" class="accent-brand-orange w-4 h-4"> Iluminação
+                        </label>
+                        <label class="flex items-center gap-2 p-3 border border-slate-200 rounded-xl cursor-pointer hover:border-brand-orange transition">
+                            <input type="checkbox" name="tem_vestiario" class="accent-brand-orange w-4 h-4"> Vestiário
+                        </label>
+                        <label class="flex items-center gap-2 p-3 border border-slate-200 rounded-xl cursor-pointer hover:border-brand-orange transition">
+                            <input type="checkbox" name="tem_arquibancada" class="accent-brand-orange w-4 h-4"> Arquibancada
+                        </label>
+                        <label class="flex items-center gap-2 p-3 border border-slate-200 rounded-xl cursor-pointer hover:border-brand-orange transition">
+                            <input type="checkbox" name="cobertura" class="accent-brand-orange w-4 h-4"> Cobertura
+                        </label>
+                    </div>
+
+                    <div class="mt-4">
+                        <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">URL da Foto (Opcional)</label>
+                        <input type="url" name="link_foto" placeholder="https://exemplo.com/foto.jpg"
+                            class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:border-brand-orange">
+                    </div>
+                </div>
+
+                <!-- Botões -->
+                <div class="flex justify-end gap-3 pt-4 border-t border-slate-100">
+                    <button type="reset" class="px-5 py-2.5 text-sm font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl transition">Limpar</button>
+                    <button type="submit" id="submitBtn" class="px-6 py-2.5 text-sm font-semibold text-white bg-brand-orange hover:bg-brand-orangeHover rounded-xl shadow transition flex items-center gap-2">
+                        <i class="fa-solid fa-check"></i> Salvar Quadra
+                    </button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <script>
+        // Mini-mapa interativo para selecionar coordenadas
+        const miniMap = L.map('miniMap').setView([-23.5614, -46.6559], 12);
+        L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+            attribution: '&copy; OpenStreetMap'
+        }).addTo(miniMap);
+
+        let pin = null;
+        const latInput = document.getElementById('latitude');
+        const lngInput = document.getElementById('longitude');
+
+        function atualizarCoordenadas(lat, lng) {
+            latInput.value = lat.toFixed(6);
+            lngInput.value = lng.toFixed(6);
+            if (!pin) {
+                pin = L.marker([lat, lng], { draggable: true }).addTo(miniMap);
+                pin.on('dragend', e => {
+                    const pos = e.target.getLatLng();
+                    atualizarCoordenadas(pos.lat, pos.lng);
+                });
+            } else {
+                pin.setLatLng([lat, lng]);
+            }
+        }
+
+        miniMap.on('click', e => atualizarCoordenadas(e.latlng.lat, e.latlng.lng));
+
+        // Máscara CEP
+        document.getElementById('cep').addEventListener('input', e => {
+            let v = e.target.value.replace(/\D/g, '');
+            if (v.length > 5) v = v.slice(0, 5) + '-' + v.slice(5, 8);
+            e.target.value = v;
+        });
+
+        // Envio do formulário
+        document.getElementById('formQuadra').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const lat = parseFloat(latInput.value);
+            const lng = parseFloat(lngInput.value);
+            const alertBox = document.getElementById('alertBox');
+
+            if (isNaN(lat) || lat < -24.0 || lat > -23.0 || isNaN(lng) || lng < -47.0 || lng > -46.0) {
+                alertBox.className = 'mb-6 p-4 rounded-xl text-sm font-medium bg-red-50 text-red-700 border border-red-200';
+                alertBox.textContent = 'Selecione um ponto válido dentro da cidade de São Paulo no mapa.';
+                alertBox.classList.remove('hidden');
+                return;
+            }
+
+            const btn = document.getElementById('submitBtn');
+            const orig = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Salvando...';
+
+            const formData = new FormData(this);
+            ['acessivel', 'tem_rampa', 'tem_banheiro_adaptado', 'tem_iluminacao', 'tem_vestiario', 'tem_arquibancada', 'cobertura']
+                .forEach(name => formData.set(name, formData.get(name) ? 'true' : 'false'));
+
+            try {
+                const res = await fetch('salvar_quadra.php', { method: 'POST', body: formData });
+                const data = await res.json();
+                if (data.sucesso) {
+                    alertBox.className = 'mb-6 p-4 rounded-xl text-sm font-medium bg-emerald-50 text-emerald-700 border border-emerald-200';
+                    alertBox.textContent = 'Quadra cadastrada com sucesso! Ela já está disponível no mapa.';
+                    alertBox.classList.remove('hidden');
+                    this.reset();
+                } else {
+                    throw new Error(data.mensagem || 'Erro ao salvar.');
+                }
+            } catch (err) {
+                alertBox.className = 'mb-6 p-4 rounded-xl text-sm font-medium bg-red-50 text-red-700 border border-red-200';
+                alertBox.textContent = err.message;
+                alertBox.classList.remove('hidden');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = orig;
+            }
+        });
+    </script>
+</body>
+</html>

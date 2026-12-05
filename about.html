@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sobre - MAP 4 PLAY</title>
+    <link rel="icon" href="imagens/fevicon.png" type="image/png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Poppins', 'sans-serif'] },
+                    colors: { brand: { orange: '#f6815e', orangeHover: '#e06844', navy: '#0B192C' } }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-brand-navy flex flex-col min-h-screen">
+
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <a href="index.html"><img src="imagens/LOGO_BUSSOLA.png" alt="MAP 4 PLAY" class="h-10"></a>
+            <nav class="hidden md:flex items-center gap-6 text-sm font-medium">
+                <a href="index.html" class="text-slate-600 hover:text-brand-orange transition">Início</a>
+                <a href="about.html" class="text-brand-orange font-semibold">Sobre</a>
+                <a href="services_pg.php" class="text-slate-600 hover:text-brand-orange transition">Quadras</a>
+                <a href="client.html" class="text-slate-600 hover:text-brand-orange transition">Avaliações</a>
+                <a href="duvidas.html" class="text-slate-600 hover:text-brand-orange transition">Dúvidas</a>
+                <a href="contact.html" class="text-slate-600 hover:text-brand-orange transition">Contato</a>
+            </nav>
+            <a href="services_pg.php" class="bg-brand-orange hover:bg-brand-orangeHover text-white text-sm font-semibold px-4 py-2 rounded-lg transition">Explorar Mapa</a>
+        </div>
+    </header>
+
+    <section class="bg-brand-navy text-white py-16 px-4 text-center">
+        <span class="inline-block bg-brand-orange/20 text-brand-orange text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-3">Projeto Integrador UNIVESP</span>
+        <h1 class="text-3xl sm:text-4xl font-bold">Conectando Pessoas, Quadras e Comunidade</h1>
+        <p class="text-slate-300 mt-3 max-w-2xl mx-auto text-sm sm:text-base">
+            Tecnologia, cidadania e design digital unidos para facilitar o acesso às quadras esportivas públicas de São Paulo.
+        </p>
+    </section>
+
+    <main class="max-w-5xl mx-auto px-4 -mt-8 mb-16 space-y-8">
+        <div class="bg-white rounded-2xl shadow-lg border border-slate-200 p-6 sm:p-10">
+            <p class="text-slate-600 leading-relaxed">
+                O <strong class="text-brand-navy">MAP 4 PLAY</strong> nasceu na UNIVESP (DRP14 - Turma 007) com o propósito de democratizar o acesso ao lazer e à atividade física na capital paulista. Acreditamos que o esporte é uma ferramenta de transformação social e que a informação aberta aproxima os cidadãos dos espaços públicos da cidade.
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
+                <div class="p-6 rounded-xl bg-slate-50 border border-slate-200">
+                    <div class="w-10 h-10 rounded-lg bg-orange-100 text-brand-orange flex items-center justify-center mb-3">
+                        <i class="fa-solid fa-bullseye text-lg"></i>
+                    </div>
+                    <h2 class="font-bold text-lg mb-2">Nossa Missão</h2>
+                    <p class="text-sm text-slate-600">Promover a prática esportiva, a inclusão social e a ocupação consciente dos espaços públicos por meio de um mapa colaborativo e acessível.</p>
+                </div>
+                <div class="p-6 rounded-xl bg-slate-50 border border-slate-200">
+                    <div class="w-10 h-10 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center mb-3">
+                        <i class="fa-solid fa-earth-americas text-lg"></i>
+                    </div>
+                    <h2 class="font-bold text-lg mb-2">Impacto Social</h2>
+                    <p class="text-sm text-slate-600">Dar visibilidade a quadras adaptadas para pessoas com deficiência (PcD), contribuindo para uma São Paulo mais igualitária e saudável.</p>
+                </div>
+            </div>
+
+            <h2 class="text-xl font-bold border-l-4 border-brand-orange pl-3 mt-10 mb-6">O que você encontra na plataforma</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="flex items-start gap-3 p-4 rounded-xl border border-slate-100 bg-slate-50/60">
+                    <i class="fa-solid fa-location-dot text-brand-orange mt-1"></i>
+                    <div>
+                        <h3 class="font-semibold text-sm">Geolocalização Precisa</h3>
+                        <p class="text-xs text-slate-500 mt-1">Encontre quadras por zona, bairro ou proximidade via GPS.</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-3 p-4 rounded-xl border border-slate-100 bg-slate-50/60">
+                    <i class="fa-solid fa-wheelchair text-blue-600 mt-1"></i>
+                    <div>
+                        <h3 class="font-semibold text-sm">Filtro de Acessibilidade</h3>
+                        <p class="text-xs text-slate-500 mt-1">Identifique rampas, banheiros adaptados e acessos PcD.</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-3 p-4 rounded-xl border border-slate-100 bg-slate-50/60">
+                    <i class="fa-solid fa-lightbulb text-amber-500 mt-1"></i>
+                    <div>
+                        <h3 class="font-semibold text-sm">Infraestrutura Detalhada</h3>
+                        <p class="text-xs text-slate-500 mt-1">Saiba antes de ir se há iluminação noturna, vestiário ou cobertura.</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-3 p-4 rounded-xl border border-slate-100 bg-slate-50/60">
+                    <i class="fa-solid fa-users text-emerald-600 mt-1"></i>
+                    <div>
+                        <h3 class="font-semibold text-sm">Mapeamento Colaborativo</h3>
+                        <p class="text-xs text-slate-500 mt-1">Qualquer morador pode cadastrar novas quadras e manter o mapa vivo.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-brand-navy text-slate-400 text-xs py-6 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row justify-between items-center gap-3">
+            <span>MAP 4 PLAY © 2026 Todos os direitos reservados • Equipe DRP14 - Turma 007.</span>
+            <a href="mailto:map4play@gmail.com" class="text-white hover:text-brand-orange transition"><i class="fa-solid fa-envelope mr-1"></i> map4play@gmail.com</a>
+        </div>
+    </footer>
+</body>
+</html>
