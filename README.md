@@ -88,10 +88,4 @@ http://localhost/MAP4PLAY
 
 👥 Equipe
 
-Projeto desenvolvido por pelos  alunos do Grupo 013 como o parte das atividades acadêmicas.
-
-### Alunos: Descrever nossos nomes?????????????????
-
-📄 Licença
-
-Este projeto é de uso exclusivamente ACADÊMICO e não é permitido para fins comerciais. 
+Projeto desenvolvido pelos  alunos do Grupo 013 como o parte das atividades acadêmicas.
