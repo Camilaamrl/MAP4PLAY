@@ -13,7 +13,7 @@
             theme: {
                 extend: {
                     fontFamily: { sans: ['Poppins', 'sans-serif'] },
-                    colors: { brand: { orange: '#f6815e', navy: '#0B192C' } }
+                    colors: { brand: { orange: '#f6815e', orangeHover: '#e06844', navy: '#0B192C' } }
                 }
             }
         }
@@ -22,16 +22,17 @@
 <body class="bg-slate-50 text-brand-navy flex flex-col min-h-screen">
 
     <header class="bg-white border-b border-slate-200 sticky top-0 z-50">
-        <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
             <a href="index.html"><img src="imagens/LOGO_BUSSOLA.png" alt="MAP 4 PLAY" class="h-10"></a>
             <nav class="hidden md:flex items-center gap-6 text-sm font-medium">
-                <a href="index.html" class="text-slate-600 hover:text-brand-orange">Início</a>
-                <a href="about.html" class="text-slate-600 hover:text-brand-orange">Sobre</a>
-                <a href="services_pg.php" class="text-slate-600 hover:text-brand-orange">Quadras</a>
+                <a href="index.html" class="text-slate-600 hover:text-brand-orange transition">Início</a>
+                <a href="about.html" class="text-slate-600 hover:text-brand-orange transition">Sobre</a>
+                <a href="quadras.html" class="text-slate-600 hover:text-brand-orange transition">Quadras</a>
                 <a href="client.html" class="text-brand-orange font-semibold">Avaliações</a>
-                <a href="duvidas.html" class="text-slate-600 hover:text-brand-orange">Dúvidas</a>
-                <a href="contact.html" class="text-slate-600 hover:text-brand-orange">Contato</a>
+                <a href="duvidas.html" class="text-slate-600 hover:text-brand-orange transition">Dúvidas</a>
+                <a href="contact.html" class="text-slate-600 hover:text-brand-orange transition">Contato</a>
             </nav>
+            <a href="quadras.html" class="bg-brand-orange hover:bg-brand-orangeHover text-white text-sm font-semibold px-4 py-2 rounded-lg transition">Explorar Mapa</a>
         </div>
     </header>
 
@@ -41,7 +42,6 @@
     </section>
 
     <main class="max-w-6xl mx-auto px-4 -mt-8 mb-16">
-        <!-- Indicadores -->
         <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-10">
             <div class="bg-white p-5 rounded-2xl shadow border-b-4 border-brand-orange text-center">
                 <div class="text-3xl font-bold text-brand-orange">500+</div>
@@ -61,7 +61,6 @@
             </div>
         </div>
 
-        <!-- Depoimentos -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 flex flex-col justify-between">
                 <div>

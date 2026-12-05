@@ -1,196 +1,93 @@
 <!DOCTYPE html>
 <html lang="pt-br">
-   <head>
-      <meta charset="utf-8">
-      <meta http-equiv="X-UA-Compatible" content="IE=edge">
-      <meta name="viewport" content="width=device-width, initial-scale=1">
-      <meta name="viewport" content="width=device-width, initial-scale=1">
-      <meta name="viewport" content="initial-scale=1, maximum-scale=1">
-      <title>Dúvidas Frequentes</title>
-      <meta name="keywords" content="">
-      <meta name="description" content="">
-      <meta name="author" content="">
-      <link rel="stylesheet" type="text/css" href="css/bootstrap.min.css">
-      <link rel="stylesheet" type="text/css" href="css/style.css">
-      <link rel="stylesheet" href="css/responsive.css">
-      <link rel="icon" href="images/fevicon.png" type="image/gif" />
-      <link rel="stylesheet" href="css/jquery.mCustomScrollbar.min.css">
-      <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/font-awesome/4.0.3/css/font-awesome.css">
-      <link href="https://fonts.googleapis.com/css?family=Poppins:400,700|Roboto:400,700&display=swap" rel="stylesheet">
-      <link rel="stylesheet" href="css/owl.carousel.min.css">
-      <link rel="stylesheet" href="css/owl.theme.default.min.css">
-      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fancybox/2.1.5/jquery.fancybox.min.css" media="screen">
-      <style>
-         .faq-section {
-            padding: 50px 0;
-         }
-         .faq-item {
-            margin-bottom: 20px;
-            border: 1px solid #e0e0e0;
-            border-radius: 8px;
-            overflow: hidden;
-         }
-         .faq-item details {
-            width: 100%;
-         }
-         .faq-item summary {
-            padding: 20px;
-            background-color: #f8f9fa;
-            cursor: pointer;
-            font-weight: bold;
-            font-size: 18px;
-            position: relative;
-            list-style: none;
-         }
-         .faq-item summary::-webkit-details-marker {
-            display: none;
-         }
-         .faq-item summary:after {
-            content: '+';
-            position: absolute;
-            right: 20px;
-            font-size: 24px;
-            transition: transform 0.3s;
-         }
-         .faq-item details[open] summary:after {
-            content: '-';
-            transform: rotate(0deg);
-         }
-         .faq-item p {
-            padding: 20px;
-            margin: 0;
-            background-color: white;
-            border-top: 1px solid #e0e0e0;
-         }
-         .faq-title {
-            text-align: center;
-            margin-bottom: 40px;
-            font-size: 36px;
-            color: #333;
-         }
-      </style>
-   </head>
-   <body>
-      <div class="header_section">
-         <div class="container-fluid">
-            <nav class="navbar navbar-expand-lg navbar-light bg-light">
-               <a class="navbar-brand" href="index.html"><img src="imagens/LOGO_BUSSOLA.png"></a>
-               <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-               <span class="navbar-toggler-icon"></span>
-               </button>
-               <div class="collapse navbar-collapse" id="navbarSupportedContent">
-                  <ul class="navbar-nav mr-auto">
-                     <li class="nav-item">
-                        <a class="nav-link" href="index.html">Início</a>
-                     </li>
-                     <li class="nav-item">
-                        <a class="nav-link" href="about.html">Sobre</a>
-                     </li>
-                     <li class="nav-item">
-                        <a class="nav-link" href="services.php">Quadras</a>
-                     </li>
-                     <li class="nav-item">
-                        <a class="nav-link" href="client.html">Avaliações</a>
-                     </li>
-                     <li class="nav-item active">
-                        <a class="nav-link" href="duvidas.html">Dúvidas</a>
-                     </li>
-                     <li class="nav-item">
-                        <a class="nav-link" href="contact.html">Contato</a>
-                     </li>
-                  </ul>
-                  <form class="form-inline my-2 my-lg-0">
-                     <div class="user_icon"><a href="#"><i class="fa fa-user" aria-hidden="true"></i></a></div>
-                     <div class="user_icon"><a href="#"><i class="fa fa-search" aria-hidden="true"></i></a></div>
-                  </form>
-               </div>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dúvidas Frequentes - MAP 4 PLAY</title>
+    <link rel="icon" href="imagens/fevicon.png" type="image/png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Poppins', 'sans-serif'] },
+                    colors: { brand: { orange: '#f6815e', orangeHover: '#e06844', navy: '#0B192C' } }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-brand-navy flex flex-col min-h-screen">
+
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <a href="index.html"><img src="imagens/LOGO_BUSSOLA.png" alt="MAP 4 PLAY" class="h-10"></a>
+            <nav class="hidden md:flex items-center gap-6 text-sm font-medium">
+                <a href="index.html" class="text-slate-600 hover:text-brand-orange transition">Início</a>
+                <a href="about.html" class="text-slate-600 hover:text-brand-orange transition">Sobre</a>
+                <a href="quadras.html" class="text-slate-600 hover:text-brand-orange transition">Quadras</a>
+                <a href="client.html" class="text-slate-600 hover:text-brand-orange transition">Avaliações</a>
+                <a href="duvidas.html" class="text-brand-orange font-semibold">Dúvidas</a>
+                <a href="contact.html" class="text-slate-600 hover:text-brand-orange transition">Contato</a>
             </nav>
-         </div>
-      </div>
-      
-      <div class="faq-section">
-         <div class="container">
-            <div class="row">
-               <div class="col-sm-12">
-                  <h1 class="faq-title">Dúvidas Frequentes</h1>
-               </div>
-            </div>
-            <div class="row">
-               <div class="col-md-8 offset-md-2">
+            <a href="quadras.html" class="bg-brand-orange hover:bg-brand-orangeHover text-white text-sm font-semibold px-4 py-2 rounded-lg transition">Explorar Mapa</a>
+        </div>
+    </header>
 
-                  <div class="faq-item">
-                     <details>
-                        <summary> Template</summary>
-                        <p>Vai copiando e colando esse modelo para as duvidas que vierem surgindo</p>
-                     </details>
-                  </div>
+    <section class="bg-brand-navy text-white py-14 px-4 text-center">
+        <h1 class="text-3xl font-bold">Dúvidas Frequentes</h1>
+        <p class="text-slate-300 text-sm mt-2">Respostas rápidas sobre o uso da plataforma e o mapeamento das quadras.</p>
+    </section>
 
-                  <div class="faq-item">
-                     <details>
-                        <summary>Como faço para cadastrar uma quadra?</summary>
-                        <p>Para cadastrar uma quadra voce........ faz.......... </p>
-                     </details>
-                  </div>
-                  
-                  <div class="faq-item">
-                     <details>
-                        <summary>Como localizar tal coisa </summary>
-                        <p>Tutorial de como localizar tal coisa</p>
-                     </details>
-                  </div>
-                  
-                  <div class="faq-item">
-                     <details>
-                        <summary>Quais coisas são coisas?</summary>
-                        <p>As coisas coisascoisascoisascoisascoisascoisascoisascoisascoisascoisascoisascoisas</p>
-                     </details>
-                  </div>
-                  
-                  <div class="faq-item">
-                     <details>
-                        <summary>O que acontece nas coisas?</summary>
-                        <p>Texto textto texttotexttotexttotexttotexttotexttotextto</p>
-                     </details>
-                  </div>
-                 
-                  
-                  </div>
-               </div>
-            </div>
-         </div>
-      </div>
-      
-      <div class="footer_section">
-         <div class="location_bg">
-            <div class="container">
-               <div class="location_main">
-                  <ul>
-                     <li>
-                        <a href="#"><img src="imagens/mail-icon.png">
-                        <span class="padding_15">map4play@gmail.com</span></a>
-                     </li>
-                  </ul>
-               </div>
-            </div>
-         </div>
-         <div class="map_main">
-            <div class="map-responsive">
-               <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d467692.3958359975!2d-46.92497403286758!3d-23.681434532524257!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ce448183a461d1%3A0x9ba94b08ff335bae!2zU8OjbyBQYXVsbywgU1A!5e0!3m2!1spt-BR!2sbr!4v1743395308399!5m2!1spt-BR!2sb" width="600" height="400" frameborder="0" style="border:0; width: 100%;" allowfullscreen=""></iframe>
-            </div>
-         </div>
-      </div>
-      <div class="copyright_section">
-         <div class="container">
-            <p class="copyright_text">MAP 4 PLAY © 2025 Todos os direitos reservados.
-         </div>
-      </div>
-      <script src="js/jquery.min.js"></script>
-      <script src="js/popper.min.js"></script>
-      <script src="js/bootstrap.bundle.min.js"></script>
-      <script src="js/jquery-3.0.0.min.js"></script>
-      <script src="js/plugin.js"></script>
-      <script src="js/jquery.mCustomScrollbar.concat.min.js"></script>
-      <script src="js/custom.js"></script>
-      <script src="js/owl.carousel.js"></script>
-   </body>
+    <main class="max-w-3xl w-full mx-auto px-4 -mt-8 mb-16 space-y-4">
+        <details class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 group" open>
+            <summary class="font-bold text-sm sm:text-base cursor-pointer flex justify-between items-center list-none">
+                <span>O uso do MAP 4 PLAY é totalmente gratuito?</span>
+                <i class="fa-solid fa-chevron-down text-brand-orange transition group-open:rotate-180"></i>
+            </summary>
+            <p class="text-sm text-slate-600 mt-3 pt-3 border-t border-slate-100">
+                Sim! O MAP 4 PLAY é um projeto acadêmico e comunitário 100% gratuito, criado para facilitar o acesso às quadras esportivas públicas da cidade de São Paulo.
+            </p>
+        </details>
+
+        <details class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 group">
+            <summary class="font-bold text-sm sm:text-base cursor-pointer flex justify-between items-center list-none">
+                <span>Como encontro quadras acessíveis para Pessoas com Deficiência (PcD)?</span>
+                <i class="fa-solid fa-chevron-down text-brand-orange transition group-open:rotate-180"></i>
+            </summary>
+            <p class="text-sm text-slate-600 mt-3 pt-3 border-t border-slate-100">
+                Acesse a aba <a href="quadras.html" class="text-brand-orange font-semibold underline">Quadras</a> e marque a opção <strong>"Acessível PcD"</strong> na barra superior de filtros. O mapa mostrará imediatamente apenas os espaços adaptados.
+            </p>
+        </details>
+
+        <details class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 group">
+            <summary class="font-bold text-sm sm:text-base cursor-pointer flex justify-between items-center list-none">
+                <span>Posso cadastrar uma quadra do meu bairro?</span>
+                <i class="fa-solid fa-chevron-down text-brand-orange transition group-open:rotate-180"></i>
+            </summary>
+            <p class="text-sm text-slate-600 mt-3 pt-3 border-t border-slate-100">
+                Com certeza! Basta clicar em <a href="adicionar_quadra.html" class="text-brand-orange font-semibold underline">Cadastrar Quadra</a>, preencher o nome, endereço, marcar a localização exata no mapa e indicar a estrutura disponível.
+            </p>
+        </details>
+
+        <details class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 group">
+            <summary class="font-bold text-sm sm:text-base cursor-pointer flex justify-between items-center list-none">
+                <span>As informações de uma quadra estão desatualizadas. Como aviso?</span>
+                <i class="fa-solid fa-chevron-down text-brand-orange transition group-open:rotate-180"></i>
+            </summary>
+            <p class="text-sm text-slate-600 mt-3 pt-3 border-t border-slate-100">
+                Envie uma mensagem pela página de <a href="contact.html" class="text-brand-orange font-semibold underline">Contato</a> informando o nome da quadra e o que precisa ser atualizado.
+            </p>
+        </details>
+    </main>
+
+    <footer class="bg-brand-navy text-slate-400 text-xs py-6 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 flex justify-between items-center">
+            <span>MAP 4 PLAY © 2026 Todos os direitos reservados.</span>
+            <a href="mailto:map4play@gmail.com" class="text-white hover:text-brand-orange"><i class="fa-solid fa-envelope mr-1"></i> map4play@gmail.com</a>
+        </div>
+    </footer>
+</body>
 </html>

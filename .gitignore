@@ -4,3 +4,4 @@ config.php
 *.sql
 *.log
 backups/
+teste_pg.php
